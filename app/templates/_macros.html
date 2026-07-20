@@ -1,0 +1,16 @@
+{% macro render_field(field) %}
+  <div class="field {% if field.type == 'BooleanField' %}field-check{% endif %}">
+    {% if field.type == 'BooleanField' %}
+      {{ field() }}
+      {{ field.label }}
+    {% else %}
+      {{ field.label }}
+      {{ field(class_="") }}
+    {% endif %}
+    {% if field.errors %}
+      {% for error in field.errors %}
+        <div class="field-error">{{ error }}</div>
+      {% endfor %}
+    {% endif %}
+  </div>
+{% endmacro %}

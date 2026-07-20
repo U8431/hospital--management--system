@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Doctors{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <div class="eyebrow">Staff</div>
+    <h1>Doctors</h1>
+    <div class="subtitle">{{ doctors|length }} doctor{{ 's' if doctors|length != 1 }} on staff</div>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('main.doctor_add') }}">+ Add Doctor</a>
+</div>
+
+<div class="table-card">
+  {% if doctors %}
+  <table>
+    <thead>
+      <tr><th>Name</th><th>Specialization</th><th>Phone</th><th>Email</th><th>Status</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for d in doctors %}
+      <tr>
+        <td>Dr. {{ d.name }}</td>
+        <td>{{ d.specialization }}</td>
+        <td>{{ d.phone }}</td>
+        <td>{{ d.email or '—' }}</td>
+        <td>
+          {% if d.available %}<span class="badge badge-success">Available</span>
+          {% else %}<span class="badge badge-muted">Unavailable</span>{% endif %}
+        </td>
+        <td style="text-align: right; display:flex; gap:8px; justify-content:flex-end;">
+          <a class="btn btn-outline btn-sm" href="{{ url_for('main.doctor_edit', doctor_id=d.id) }}">Edit</a>
+          <form method="post" action="{{ url_for('main.doctor_delete', doctor_id=d.id) }}"
+                onsubmit="return confirm('Remove Dr. {{ d.name }}?');">
+            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">
+    <h3>No doctors added yet</h3>
+    <p>Add your first doctor to start booking appointments.</p>
+    <a class="btn btn-primary" href="{{ url_for('main.doctor_add') }}">+ Add Doctor</a>
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}

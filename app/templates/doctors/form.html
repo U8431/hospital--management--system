@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "_macros.html" import render_field %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <div class="eyebrow">Staff</div>
+    <h1>{{ title }}</h1>
+  </div>
+</div>
+
+<div class="form-card">
+  <form method="post">
+    {{ form.hidden_tag() }}
+    {{ render_field(form.name) }}
+    {{ render_field(form.specialization) }}
+    {{ render_field(form.phone) }}
+    {{ render_field(form.email) }}
+    {{ render_field(form.available) }}
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Save Doctor</button>
+      <a class="btn btn-outline" href="{{ url_for('main.doctor_list') }}">Cancel</a>
+    </div>
+  </form>
+</div>
+
+{% endblock %}

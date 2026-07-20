@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <div class="eyebrow">Overview</div>
+    <h1>Today at a glance</h1>
+    <div class="subtitle">Live counts across patients, staff, and schedules.</div>
+  </div>
+</div>
+
+<svg class="pulse-strip" viewBox="0 0 1000 46" preserveAspectRatio="none">
+  <polyline points="0,23 140,23 165,6 190,40 215,23 340,23 365,10 385,36 405,23 620,23 645,4 668,42 690,23 1000,23"
+    fill="none" stroke="#0F6B63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+</svg>
+
+<div class="stat-strip">
+  <div class="stat-card">
+    <div class="stat-value">{{ stats.patients }}</div>
+    <div class="stat-label">Registered Patients</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">{{ stats.doctors }}</div>
+    <div class="stat-label">Doctors on Staff</div>
+  </div>
+  <div class="stat-card amber">
+    <div class="stat-value">{{ stats.appointments }}</div>
+    <div class="stat-label">Scheduled Appointments</div>
+  </div>
+  <div class="stat-card danger">
+    <div class="stat-value">{{ stats.unpaid_bills }}</div>
+    <div class="stat-label">Unpaid Bills</div>
+  </div>
+</div>
+
+<div class="panel">
+  <h3 style="margin-bottom: 14px;">Recent Appointments</h3>
+  {% if recent_appointments %}
+  <table>
+    <thead>
+      <tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      {% for a in recent_appointments %}
+      <tr>
+        <td>{{ a.patient.name }}</td>
+        <td>Dr. {{ a.doctor.name }}</td>
+        <td>{{ a.date.strftime('%d %b %Y') }}</td>
+        <td>{{ a.time.strftime('%I:%M %p') }}</td>
+        <td>
+          {% if a.status == 'Scheduled' %}<span class="badge badge-teal">Scheduled</span>
+          {% elif a.status == 'Completed' %}<span class="badge badge-success">Completed</span>
+          {% else %}<span class="badge badge-danger">Cancelled</span>{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">
+    <h3>No appointments yet</h3>
+    <p>Book your first appointment to see it appear here.</p>
+    <a class="btn btn-primary" href="{{ url_for('main.appointment_add') }}">Book Appointment</a>
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Patients{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <div class="eyebrow">Patients</div>
+    <h1>Patient Registry</h1>
+    <div class="subtitle">{{ patients|length }} patient{{ 's' if patients|length != 1 }} on record</div>
+  </div>
+  <div style="display: flex; gap: 10px;">
+    <form class="search-box" method="get">
+      <input type="text" name="q" placeholder="Search by name..." value="{{ query }}">
+    </form>
+    <a class="btn btn-primary" href="{{ url_for('main.patient_add') }}">+ Register Patient</a>
+  </div>
+</div>
+
+<div class="table-card">
+  {% if patients %}
+  <table>
+    <thead>
+      <tr><th>Name</th><th>Age</th><th>Gender</th><th>Phone</th><th>Blood Group</th><th>Status</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for p in patients %}
+      <tr>
+        <td><a href="{{ url_for('main.patient_detail', patient_id=p.id) }}">{{ p.name }}</a></td>
+        <td>{{ p.age }}</td>
+        <td>{{ p.gender }}</td>
+        <td>{{ p.phone }}</td>
+        <td>{{ p.blood_group or '—' }}</td>
+        <td>
+          {% if p.admitted %}<span class="badge badge-amber">Admitted</span>
+          {% else %}<span class="badge badge-muted">Outpatient</span>{% endif %}
+        </td>
+        <td style="text-align: right;">
+          <a class="btn btn-outline btn-sm" href="{{ url_for('main.patient_detail', patient_id=p.id) }}">View</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">
+    <h3>No patients found</h3>
+    <p>{% if query %}No results for "{{ query }}".{% else %}Register your first patient to get started.{% endif %}</p>
+    <a class="btn btn-primary" href="{{ url_for('main.patient_add') }}">+ Register Patient</a>
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}

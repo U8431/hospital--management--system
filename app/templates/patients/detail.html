@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}{{ patient.name }}{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <div class="eyebrow">Patient</div>
+    <h1>{{ patient.name }}</h1>
+    <div class="subtitle">
+      {% if patient.admitted %}<span class="badge badge-amber">Admitted</span>
+      {% else %}<span class="badge badge-muted">Outpatient</span>{% endif %}
+    </div>
+  </div>
+  <div style="display:flex; gap:10px;">
+    <a class="btn btn-outline" href="{{ url_for('main.patient_edit', patient_id=patient.id) }}">Edit</a>
+    <form method="post" action="{{ url_for('main.patient_delete', patient_id=patient.id) }}"
+          onsubmit="return confirm('Remove this patient and all related records?');">
+      <button type="submit" class="btn btn-danger">Delete</button>
+    </form>
+  </div>
+</div>
+
+<div class="panel" style="margin-bottom: 22px;">
+  <div class="detail-grid">
+    <div class="detail-item"><div class="label">Age</div><div class="value">{{ patient.age }}</div></div>
+    <div class="detail-item"><div class="label">Gender</div><div class="value">{{ patient.gender }}</div></div>
+    <div class="detail-item"><div class="label">Phone</div><div class="value">{{ patient.phone }}</div></div>
+    <div class="detail-item"><div class="label">Blood Group</div><div class="value">{{ patient.blood_group or '—' }}</div></div>
+    <div class="detail-item" style="grid-column: 1 / -1;"><div class="label">Address</div><div class="value">{{ patient.address or '—' }}</div></div>
+  </div>
+</div>
+
+<div class="panel" style="margin-bottom: 22px;">
+  <h3 style="margin-bottom: 14px;">Appointments</h3>
+  {% if patient.appointments %}
+  <table>
+    <thead><tr><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th></tr></thead>
+    <tbody>
+      {% for a in patient.appointments %}
+      <tr>
+        <td>Dr. {{ a.doctor.name }}</td>
+        <td>{{ a.date.strftime('%d %b %Y') }}</td>
+        <td>{{ a.time.strftime('%I:%M %p') }}</td>
+        <td>
+          {% if a.status == 'Scheduled' %}<span class="badge badge-teal">Scheduled</span>
+          {% elif a.status == 'Completed' %}<span class="badge badge-success">Completed</span>
+          {% else %}<span class="badge badge-danger">Cancelled</span>{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="subtitle">No appointments recorded.</p>
+  {% endif %}
+</div>
+
+<div class="panel">
+  <h3 style="margin-bottom: 14px;">Bills</h3>
+  {% if patient.bills %}
+  <table>
+    <thead><tr><th>Description</th><th>Amount</th><th>Date</th><th>Status</th></tr></thead>
+    <tbody>
+      {% for b in patient.bills %}
+      <tr>
+        <td>{{ b.description }}</td>
+        <td>₹{{ "%.2f"|format(b.amount) }}</td>
+        <td>{{ b.date.strftime('%d %b %Y') }}</td>
+        <td>
+          {% if b.paid %}<span class="badge badge-success">Paid</span>
+          {% else %}<span class="badge badge-danger">Unpaid</span>{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="subtitle">No bills recorded.</p>
+  {% endif %}
+</div>
+
+{% endblock %}

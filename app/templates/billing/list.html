@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Billing{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <div class="eyebrow">Finance</div>
+    <h1>Billing</h1>
+    <div class="subtitle">Outstanding: ₹{{ "%.2f"|format(total_unpaid) }}</div>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('main.bill_add') }}">+ Create Bill</a>
+</div>
+
+<div class="table-card">
+  {% if bills %}
+  <table>
+    <thead>
+      <tr><th>Patient</th><th>Description</th><th>Amount</th><th>Date</th><th>Status</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for b in bills %}
+      <tr>
+        <td>{{ b.patient.name }}</td>
+        <td>{{ b.description }}</td>
+        <td>₹{{ "%.2f"|format(b.amount) }}</td>
+        <td>{{ b.date.strftime('%d %b %Y') }}</td>
+        <td>
+          {% if b.paid %}<span class="badge badge-success">Paid</span>
+          {% else %}<span class="badge badge-danger">Unpaid</span>{% endif %}
+        </td>
+        <td style="text-align: right; display:flex; gap:8px; justify-content:flex-end;">
+          <form method="post" action="{{ url_for('main.bill_toggle_paid', bill_id=b.id) }}">
+            <button type="submit" class="btn btn-outline btn-sm">{{ 'Mark Unpaid' if b.paid else 'Mark Paid' }}</button>
+          </form>
+          <form method="post" action="{{ url_for('main.bill_delete', bill_id=b.id) }}"
+                onsubmit="return confirm('Remove this bill?');">
+            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">
+    <h3>No bills yet</h3>
+    <p>Create a bill to start tracking payments.</p>
+    <a class="btn btn-primary" href="{{ url_for('main.bill_add') }}">+ Create Bill</a>
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}

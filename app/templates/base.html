@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Dashboard{% endblock %} · Meridian HMS</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+            <circle cx="13" cy="13" r="12" stroke="#DDECE9" stroke-width="1.4"/>
+            <path d="M13 7V19M7 13H19" stroke="#DDECE9" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <div class="brand-name">UDAY'S</div>
+            <div class="brand-sub">HOSPITAL SYSTEM</div>
+          </div>
+        </div>
+      </div>
+      <nav class="nav-group">
+        <a class="nav-link {% if request.endpoint == 'main.dashboard' %}active{% endif %}" href="{{ url_for('main.dashboard') }}">
+          <span class="nav-icon">&#9673;</span> Dashboard
+        </a>
+        <a class="nav-link {% if request.endpoint and request.endpoint.startswith('main.patient') %}active{% endif %}" href="{{ url_for('main.patient_list') }}">
+          <span class="nav-icon">&#9906;</span> Patients
+        </a>
+        <a class="nav-link {% if request.endpoint and request.endpoint.startswith('main.doctor') %}active{% endif %}" href="{{ url_for('main.doctor_list') }}">
+          <span class="nav-icon">&#9877;</span> Doctors
+        </a>
+        <a class="nav-link {% if request.endpoint and request.endpoint.startswith('main.appointment') %}active{% endif %}" href="{{ url_for('main.appointment_list') }}">
+          <span class="nav-icon">&#128197;</span> Appointments
+        </a>
+        <a class="nav-link {% if request.endpoint and request.endpoint.startswith('main.bill') %}active{% endif %}" href="{{ url_for('main.bill_list') }}">
+          <span class="nav-icon">&#128179;</span> Billing
+        </a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flashes">
+            {% for category, message in messages %}
+              <div class="flash flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</body>
+</html>
