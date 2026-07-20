@@ -1,4 +1,4 @@
-# Meridian — Hospital Management System
+# UDAY's — Hospital Management System
 
 A Flask + SQLite web app for managing patients, doctors, appointments, and billing.
 
