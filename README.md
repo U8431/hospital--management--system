@@ -66,6 +66,21 @@ hospital_management_system/
 - `SECRET_KEY` is set to a dev default in `config.py` — change it (via the `SECRET_KEY` environment variable) before any real deployment.
 
 ## Ideas for extending this project
+## updated TASKS
+## Project Highlights
+
+- 4 database models (Patient, Doctor, Appointment, Bill) with relational data — one-to-many links and cascading deletes
+- Full CRUD (Create, Read, Update, Delete) for every module
+- Server-side form validation and CSRF protection (Flask-WTF)
+- Custom-built responsive UI — no frontend framework used
+- ~1,500 lines of code across 23 files
+
+## What I'd Add Next
+
+- User authentication and role-based access (admin vs receptionist)
+- Automated tests with pytest
+- Appointment conflict checking (prevent double-booking a doctor)
+- PDF invoice generation for bills
 
 - Add user authentication (admin vs. receptionist roles) with Flask-Login
 - Add ward/bed management for admitted patients
