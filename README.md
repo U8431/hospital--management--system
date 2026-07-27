@@ -86,4 +86,3 @@ hospital_management_system/
 - Add ward/bed management for admitted patients
 - Generate a printable PDF invoice per bill
 - Add appointment time-conflict validation per doctor
-- Add a REST API layer (Flask-RESTful) for a future mobile app
