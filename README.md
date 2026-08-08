@@ -71,9 +71,7 @@ hospital_management_system/
 
 - 4 database models (Patient, Doctor, Appointment, Bill) with relational data — one-to-many links and cascading deletes
 - Full CRUD (Create, Read, Update, Delete) for every module
-- Server-side form validation and CSRF protection (Flask-WTF)
-- Custom-built responsive UI — no frontend framework used
-- ~1,500 lines of code across 23 files
+
 
 ## What I'd Add Next
 
